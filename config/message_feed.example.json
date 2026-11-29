@@ -1,0 +1,20 @@
+{
+  "sources": [
+    {
+      "name": "sd2_players",
+      "title": "SD2 在线玩家",
+      "kind": "ssh_snapshot",
+      "ttl_seconds": 30,
+      "poll_seconds": 300,
+      "timeout_seconds": 30,
+      "options": {
+        "ssh_target": "operator@your-existing-host.example",
+        "key_file": "C:\\Users\\your-user\\.ssh\\existing-key",
+        "snapshot": "sd2_players"
+      },
+      "allowed_tenants": ["local"],
+      "allowed_users": ["owner"],
+      "allowed_agents": ["local-user"]
+    }
+  ]
+}

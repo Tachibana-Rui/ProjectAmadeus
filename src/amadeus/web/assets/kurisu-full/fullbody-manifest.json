@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "asset": "Kurisu full-body Cubism 5",
+  "license": "CC-BY-NC-4.0",
+  "contains_editor_project": false,
+  "files": [
+    {
+      "repository": "JulienQ1/AmadeusMobile",
+      "commit": "eb95bd52fcac76d90109c2f3c4bd2c915be09d98",
+      "source": "web/public/model/kurisu/kurisu.moc3",
+      "target": "kurisu.moc3",
+      "source_git_blob_sha": "dab13cc2ce8adb8ae58d66812de230ab96bd04ec",
+      "transform": "copy",
+      "source_size": 284480,
+      "source_sha256": "774b5e5916671de0380d3c047485a78bb494bd1601e188858184979005e0c81a",
+      "installed_size": 284480,
+      "installed_sha256": "774b5e5916671de0380d3c047485a78bb494bd1601e188858184979005e0c81a"
+    },
+    {
+      "repository": "JulienQ1/AmadeusMobile",
+      "commit": "eb95bd52fcac76d90109c2f3c4bd2c915be09d98",
+      "source": "web/public/model/kurisu/kurisu.model3.json",
+      "target": "kurisu.model3.json",
+      "source_git_blob_sha": "d73b2f2b56725c3ed29959fcb9ee0a743e574d09",
+      "transform": "local_descriptor",
+      "source_size": 473,
+      "source_sha256": "a992409f25ba5e885fe1332e2128da0b92ed74afc094a135eec1847af9a21803",
+      "installed_size": 508,
+      "installed_sha256": "7367c4aee1bde32d8cf6dc960d009db3b7bb729d5e36e75344f256dc81079623"
+    },
+    {
+      "repository": "JulienQ1/AmadeusMobile",
+      "commit": "eb95bd52fcac76d90109c2f3c4bd2c915be09d98",
+      "source": "web/public/model/kurisu/kurisu.cdi3.json",
+      "target": "kurisu.cdi3.json",
+      "source_git_blob_sha": "445088b762ad24f1b351f35a54d78817a77f5ce4",
+      "transform": "copy",
+      "source_size": 3100,
+      "source_sha256": "2d19dd235fb8cb26d1b582f9b6f0cb8aa33f61ebe0a7ec0d14d0f27bb25a93b9",
+      "installed_size": 3100,
+      "installed_sha256": "2d19dd235fb8cb26d1b582f9b6f0cb8aa33f61ebe0a7ec0d14d0f27bb25a93b9"
+    },
+    {
+      "repository": "JulienQ1/AmadeusMobile",
+      "commit": "eb95bd52fcac76d90109c2f3c4bd2c915be09d98",
+      "source": "web/public/model/kurisu/kurisu.physics3.json",
+      "target": "kurisu.physics3.json",
+      "source_git_blob_sha": "8ddd65a0aa09dde501c49bbd86f776f042a6921e",
+      "transform": "copy",
+      "source_size": 5062,
+      "source_sha256": "b987e7fc046d8a45d58a7dd6edbf053fb7b9a484e1070ed176c086b8fda9371f",
+      "installed_size": 5062,
+      "installed_sha256": "b987e7fc046d8a45d58a7dd6edbf053fb7b9a484e1070ed176c086b8fda9371f"
+    },
+    {
+      "repository": "JulienQ1/AmadeusMobile",
+      "commit": "eb95bd52fcac76d90109c2f3c4bd2c915be09d98",
+      "source": "web/public/model/kurisu/texture_4096.png",
+      "target": "textures/texture_00.png",
+      "source_git_blob_sha": "1a1b3977fe00b4865ee091245811ce45565d064a",
+      "transform": "copy",
+      "source_size": 1879556,
+      "source_sha256": "0c796eb3b365ad123699412222e938873aaa992b5049c0883a19fce86c3707c0",
+      "installed_size": 1879556,
+      "installed_sha256": "0c796eb3b365ad123699412222e938873aaa992b5049c0883a19fce86c3707c0"
+    },
+    {
+      "repository": "JulienQ1/AmadeusMobile",
+      "commit": "eb95bd52fcac76d90109c2f3c4bd2c915be09d98",
+      "source": "LICENSE",
+      "target": "LICENSE-AmadeusMobile.txt",
+      "source_git_blob_sha": "7e424b62c46728862e5e035150b6c64e5ff9a202",
+      "transform": "copy",
+      "source_size": 1621,
+      "source_sha256": "5c78eb77481e5c38a774eb038b93220936264a9780b851f59ed5fa4afb0d437d",
+      "installed_size": 1621,
+      "installed_sha256": "5c78eb77481e5c38a774eb038b93220936264a9780b851f59ed5fa4afb0d437d"
+    },
+    {
+      "repository": "dsuv-sg/RealAmadeus",
+      "commit": "1451158098eb460d981714d5459d5c7316e4809b",
+      "source": "LICENSE",
+      "target": "LICENSE-RealAmadeus.txt",
+      "source_git_blob_sha": "3e2bb3bd013d3000394c30d8a25d6df5e39489fa",
+      "transform": "copy",
+      "source_size": 1899,
+      "source_sha256": "42fd25b258e6a42f3a0187ab98e591bbb5a80a46ce1aee76e146efd6d93cfd54",
+      "installed_size": 1899,
+      "installed_sha256": "42fd25b258e6a42f3a0187ab98e591bbb5a80a46ce1aee76e146efd6d93cfd54"
+    }
+  ]
+}

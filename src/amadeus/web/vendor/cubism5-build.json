@@ -1,0 +1,38 @@
+{
+  "framework": {
+    "repository": "https://github.com/Live2D/CubismWebFramework",
+    "tag": "5-r.3",
+    "commit": "01e64ba44fc29e5e7206f0c397ee532edf824ee9",
+    "archive_sha256": "be196dd39ea1f08f04710dc39ebd3c7196b9b7d9424495b9a9cde893034720b4"
+  },
+  "core": {
+    "source": "https://raw.githubusercontent.com/Open-LLM-VTuber/Open-LLM-VTuber-Web/d176e7df2366952e3bacbf12cf9a8b18a4315932/src/renderer/WebSDK/Core/",
+    "sha256": "942783587666a3a1bddea93afd349e26f798ed19dcd7a52449d0ae3322fcff7c"
+  },
+  "bundler": {
+    "name": "esbuild",
+    "version": "0.25.12"
+  },
+  "outputs": [
+    {
+      "path": "live2dcubismcore.min.js",
+      "size": 206492,
+      "sha256": "942783587666a3a1bddea93afd349e26f798ed19dcd7a52449d0ae3322fcff7c"
+    },
+    {
+      "path": "cubism5-framework.js",
+      "size": 165409,
+      "sha256": "749b83cf95f0b1bccc8b913625d4a42def2b640f023f4d7a39625a331830ef04"
+    },
+    {
+      "path": "cubism5-core-LICENSE.md",
+      "size": 520,
+      "sha256": "b81e37048010ef1d336106151201a0323c3309cae44aecdedf57831fe88fa991"
+    },
+    {
+      "path": "cubism5-framework-LICENSE.md",
+      "size": 2234,
+      "sha256": "7ed849bff1e6499aa7cd882e47d246ddbbe06817c1e84cb974df949488302614"
+    }
+  ]
+}

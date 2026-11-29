@@ -1,0 +1,31 @@
+{
+  "servers": [
+    {
+      "name": "local-research",
+      "transport": "stdio",
+      "enabled": false,
+      "command": "python",
+      "args": ["path/to/your_mcp_server.py"],
+      "env": {},
+      "allowed_agents": ["local-user"],
+      "allowed_tools": ["search"],
+      "read_only_tools": ["search"],
+      "allowed_resources": [],
+      "allowed_prompts": [],
+      "timeout_seconds": 20,
+      "max_concurrency": 2
+    },
+    {
+      "name": "remote-research",
+      "transport": "streamable-http",
+      "enabled": false,
+      "url": "https://mcp.example.org/mcp",
+      "token_file": "api/remote-research.token",
+      "allowed_agents": ["local-user"],
+      "allowed_tools": ["search"],
+      "read_only_tools": ["search"],
+      "allowed_resources": [],
+      "allowed_prompts": []
+    }
+  ]
+}

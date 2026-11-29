@@ -1,0 +1,22 @@
+Live2D Cubism SDK for WebGL Version 2.1.00_1
+(c) Live2D Inc.
+
+live2d21.min.js is the proprietary Live2D Cubism 2 runtime, NOT MIT-licensed.
+It was copied without modification from yyxcnasd/amadeus-for-dsh at commit
+f86a52f6714b44566a52970347881fbf2b946643. Its SHA-256 is recorded in
+../assets/avatar-manifest.json.
+
+The upstream unminified live2d-core.js preserves this SDK notice:
+"The SDK contains proprietary libraries and sample projects."
+"After agree and accept Live2D SDK License Agreement, the content in the
+following folders may be placed in the server which you control."
+
+License references provided by the original SDK notice:
+  http://live2d.com/en/sdk_license_cubism3
+  http://live2d.com/en/sdk_license_cubism_indie
+Current license portal:
+  https://www.live2d.com/eula/
+
+The upstream project's MIT license does not replace Live2D's SDK terms or
+the copyright/usage limitations of character model and texture assets.
+Review the applicable SDK agreement before redistribution/commercial use.

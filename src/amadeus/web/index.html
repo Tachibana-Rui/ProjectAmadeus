@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060607">
+  <title>Amadeus</title><link rel="stylesheet" href="/style.css">
+</head>
+<body class="chat-active">
+  <div id="rail-backdrop" hidden></div>
+  <aside id="rail">
+    <div class="brand">Amadeus</div>
+    <button id="new-session" class="primary wide">＋ 新建对话</button>
+    <nav aria-label="工作区">
+      <button data-tab="chat" class="selected">对话</button>
+      <button data-tab="research">科研任务</button>
+      <button data-tab="knowledge">资料与检索</button>
+      <button data-tab="context">上下文</button>
+      <button data-tab="memory">设置</button>
+    </nav>
+    <div class="rail-recents"><div class="small-label">最近会话</div><div id="sessions" class="sessions"></div></div>
+    <footer><span class="dot"></span><span id="connection">连接中</span></footer>
+  </aside>
+  <main>
+    <button id="rail-toggle" class="icon-button" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="rail">☰</button>
+    <div id="notice" role="status" hidden></div>
+    <section id="tab-chat" class="tab active">
+      <div class="chat-layout"><div class="dialogue-column">
+        <div id="chat-sheet-handle" class="sheet-handle" role="separator" aria-orientation="horizontal" aria-label="拖动调整对话框高度" tabindex="0"><span></span></div>
+        <div class="chat-controls" role="group" aria-label="对话控制">
+          <label class="chip-select"><span>模式</span><select id="mode" aria-label="对话模式"><option value="research">科研助手</option><option value="immersive">角色沉浸</option></select></label>
+          <label class="chip-select"><span>工具</span><select id="tool-mode" aria-label="工作工具模式" aria-describedby="tool-mode-help"><option value="off">关闭</option><option value="read-only">只读</option><option value="workspace-write">可写入</option></select></label>
+          <label class="chip-select"><span>执行器</span><select id="tool-executor" aria-label="工作工具执行器" aria-describedby="tool-mode-help"><option value="codex">Codex</option><option value="deepseek-harness">DSH</option></select></label>
+          <label class="toggle-chip" title="按需查询公开信息"><input id="web-search" type="checkbox" checked aria-describedby="web-search-help"><span>联网</span></label>
+          <span id="web-search-help" class="visually-hidden"></span>
+          <span id="tool-mode-help" class="visually-hidden"></span>
+          <button type="button" id="chat-more" class="ghost-button" aria-expanded="false" aria-controls="chat-more-panel">更多</button>
+          <div id="chat-more-panel" class="popover" hidden>
+            <label>语音识别语言<select id="recognition-language"><option value="auto">自动识别</option><option value="zh">中文</option><option value="ja">日语</option><option value="en">英语</option></select></label>
+            <label class="check-line"><input id="spoilers" type="checkbox" checked> 允许剧情资料</label>
+            <label class="field-line">时间线<input id="timeline" value="all" maxlength="80" autocomplete="off"></label>
+            <label class="field-line">关联任务<input id="session-task" placeholder="task_id（可选）" autocomplete="off"></label>
+            <label class="field-line">上下文句柄<input id="chat-handles" placeholder="逗号分隔（可选）" autocomplete="off"></label>
+            <label id="chat-details-control" class="check-line" hidden><input id="chat-details" type="checkbox"> 显示来源与调试信息</label>
+            <button id="delete-session" type="button" class="ghost-button danger">删除当前会话</button>
+          </div>
+        </div>
+        <div id="messages" class="messages" aria-live="polite"><div id="message-list" class="message-list"><div class="welcome"><h2>你好，我是 Amadeus。</h2><p>一起梳理问题、核查证据、设计实验。<br>不同意的地方，我会直说。</p></div></div><div id="tool-events" aria-live="polite"></div></div>
+        <div id="web-search-status" class="web-search-status" role="status" aria-live="polite" hidden></div>
+        <div id="sources" class="sources"></div>
+        <div id="chat-warnings" class="chat-warnings" role="status" hidden></div>
+        <form id="chat-form" class="composer">
+          <div id="attachments" class="attachment-list" aria-label="待发送附件"></div>
+          <textarea id="message" rows="2" placeholder="说点什么，或交代一件要一起完成的事…" maxlength="16000"></textarea>
+          <div id="input-media-status" class="media-status" role="status" hidden></div>
+          <div class="composer-actions">
+            <button type="button" id="composer-more" class="icon-button" aria-label="更多输入方式" aria-expanded="false" aria-controls="composer-tray">＋</button>
+            <div id="composer-tray" class="menu" hidden>
+              <button type="button" id="attach-file" class="ghost-button">图片 / 文档</button>
+              <button type="button" id="attach-audio" class="ghost-button">导入录音</button>
+              <button type="button" id="mobile-photo" class="ghost-button" hidden>拍照</button>
+              <button type="button" id="mobile-video-attachment" class="ghost-button" hidden>导入视频</button>
+            </div>
+            <button type="button" id="record-voice" class="icon-button" aria-label="语音输入" title="语音输入" aria-pressed="false">
+              <svg class="mic-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg>
+              <svg class="record-stop-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+            </button>
+            <div id="composer-call" hidden>
+              <button type="button" id="call-menu-toggle" class="icon-button" aria-label="通话" title="通话" aria-expanded="false" aria-controls="call-menu">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A18 18 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.9l-1.3 1.3a14 14 0 0 0 6.4 6.4l1.3-1.3a2 2 0 0 1 1.9-.6l3 .5a2 2 0 0 1 1.7 2z"/></svg>
+              </button>
+              <div id="call-menu" class="menu" hidden>
+                <button id="mobile-voice-call" type="button">语音通话</button>
+                <button id="mobile-video-call" type="button">视频通话</button>
+              </div>
+            </div>
+            <input id="media-file" type="file" multiple accept=".png,.jpg,.jpeg,.webp,.pdf,.txt,.md" hidden>
+            <input id="audio-file" type="file" accept="audio/*,.wav,.mp3,.webm,.m4a,.ogg,.flac" hidden>
+            <input id="mobile-video-file" type="file" accept="video/*" hidden>
+            <span class="composer-spacer"></span>
+            <button type="button" id="stop" hidden>停止</button>
+            <button id="send" class="primary">发送</button>
+          </div>
+        </form>
+        <div id="mobile-call" class="mobile-call" hidden>
+          <div id="mobile-call-actions" class="row wrap" hidden>
+            <button id="mobile-call-mute" type="button" aria-pressed="false" hidden>静音</button>
+            <button id="mobile-call-camera" type="button" aria-pressed="false" hidden>开启摄像头</button>
+            <button id="mobile-call-flip" type="button" hidden>翻转摄像头</button>
+            <button id="mobile-call-vision" type="button" hidden>看画面</button>
+            <button id="mobile-call-end" type="button" class="danger" hidden>挂断</button>
+          </div>
+          <span id="mobile-call-status" class="hint" role="status"></span>
+        </div>
+        <div id="chat-status" class="chat-status">Enter 发送 · Shift + Enter 换行</div>
+      </div><div class="avatar-column">
+        <div id="avatar-card" class="avatar-card">
+          <div class="avatar-stage">
+            <button id="avatar-expand" type="button" class="icon-button" aria-expanded="false" aria-controls="avatar-viewer" aria-label="放大角色">⤢</button>
+            <canvas id="avatar-canvas" aria-label="牧濑红莉栖 Live2D，可点击头部、脸颊、肩膀、胸前和衣袖互动" aria-describedby="avatar-touch-hint"></canvas>
+            <svg class="avatar-effects" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" hidden>
+              <defs>
+                <radialGradient id="avatar-blush"><stop offset="0" stop-color="#f26686" stop-opacity=".85"/><stop offset=".55" stop-color="#fa7f96" stop-opacity=".6"/><stop offset="1" stop-color="#fa7f96" stop-opacity="0"/></radialGradient>
+                <linearGradient id="avatar-daze" x2="0" y2="1"><stop stop-color="#8a6a3e" stop-opacity=".45"/><stop offset="1" stop-color="#c9a15e" stop-opacity="0"/></linearGradient>
+              </defs>
+              <g class="avatar-effect-shapes" data-avatar-effect-shapes>
+                <g data-expression="shy" class="effect-blush">
+                  <g data-avatar-face-effects><ellipse cx="40.5" cy="39" rx="5.8" ry="3.5" fill="url(#avatar-blush)"/><ellipse cx="59.5" cy="39" rx="5.8" ry="3.5" fill="url(#avatar-blush)"/><path d="m37 38 2 2m1-2 2 2m14-2 2 2m1-2 2 2" fill="none" stroke="#d65c78" stroke-width=".65" stroke-linecap="round" opacity=".8"/></g>
+                  <g class="effect-steam" fill="none" stroke="#f9c1ca" stroke-width="1.4" stroke-linecap="round"><path d="M23 24c-7-3 5-6-1-9m57 9c7-3-5-6 1-9"/><path d="M17 27c-5-3 4-4 0-7m68 7c5-3-4-4 0-7" opacity=".6"/></g>
+                </g>
+                <g data-expression="angry" class="effect-anger" fill="none" stroke="#ff857c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M73 16v5h-5m13-5v5h5M73 30v-5h-5m13 5v-5h5"/><path d="m17 29-7-3m9 8-9 1m11 5-7 5" stroke-width="1.3" opacity=".85"/></g>
+                <g data-expression="confused" class="effect-question">
+                  <g fill="none" stroke="#f5c470" stroke-width="2" stroke-linecap="round"><path d="M74 19c0-6 11-6 11 0 0 4-5.5 4-5.5 8"/><circle cx="79.5" cy="31" r="1.1" fill="#f5c470" stroke="none"/></g>
+                  <path class="effect-sweat" d="M24 24c-1 4-6 7-5 10 1 4 8 4 9 0 1-3-3-6-4-10Z" fill="#e9a13c" stroke="#f7d49b" stroke-width=".65"/>
+                  <path d="m14 18 4 3m-6 4h5" stroke="#f5c470" stroke-width="1.2" stroke-linecap="round"/>
+                </g>
+                <g data-expression="dazed" class="effect-dazed">
+                  <g data-avatar-face-effects><path d="M33 29Q50 24 67 29v8Q50 43 33 37Z" fill="url(#avatar-daze)"/><path d="M36 29v5m4-6v7m4-8v5m12-5v5m4-4v7m4-6v5" stroke="#c9a15e" stroke-width=".65" opacity=".65"/></g>
+                  <path class="effect-swirl" d="M78 20c8-3 12 5 5 8-7 3-12-5-6-8 5-3 10 2 5 4-3 1-5-1-3-2" fill="none" stroke="#edc786" stroke-width="1.2" stroke-linecap="round"/>
+                  <path d="m17 24 1 3 4 .7-3 1.7.4 3-2.4-2-3 1 .8-3-2-2.3 3.5.2Z" fill="#e0bd7d"/>
+                </g>
+                <g data-expression="thinking" class="effect-thinking">
+                  <path d="M70 22c-5-5-1-10 5-9 3-4 10-3 11 1 7 0 10 7 5 10-1 5-9 6-12 2-5 2-9 0-9-4Z" fill="#f7efdf" fill-opacity=".94" stroke="#c79a4d" stroke-width=".8"/>
+                  <g fill="#6b4a24"><circle cx="75" cy="19.5" r="1.2"/><circle cx="81" cy="19.5" r="1.2"/><circle cx="87" cy="19.5" r="1.2"/></g>
+                  <circle cx="73" cy="30" r="1.8" fill="#e8cd9e"/><circle cx="69" cy="34" r="1" fill="#e8cd9e"/>
+                </g>
+                <g data-expression="happy" class="effect-happy" fill="#ffd47a" stroke="#fff0c4" stroke-width=".5">
+                  <path class="effect-star" d="m79 18 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/><path class="effect-star" d="m20 23 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5Z"/><path class="effect-star" d="m86 37 1 2.5 3 1-3 1-1 2.5-1-2.5-3-1 3-1Z"/>
+                  <path d="m17 17-3-3m10 3 1-4m60 17 5-1" fill="none" stroke="#ffd47a" stroke-width="1.2" stroke-linecap="round"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="avatar-touch-controls">
+            <details id="avatar-touch-actions" class="avatar-tools"><summary>互动</summary>
+              <label class="check-line"><input id="avatar-touch-enabled" type="checkbox" checked> 触摸互动</label>
+              <p id="avatar-touch-hint" class="hint">轻触头部、脸颊、肩膀或衣袖。</p>
+              <div role="group" aria-label="触摸动作">
+                <button type="button" class="quiet" data-touch-region="head">摸额头</button><button type="button" class="quiet" data-touch-region="cheek">戳脸颊</button>
+                <button type="button" class="quiet" data-touch-region="shoulder">拍肩膀</button><button type="button" class="quiet" data-touch-region="hand">拉衣袖</button>
+                <button type="button" class="quiet" data-touch-region="chest">碰胸前</button>
+              </div>
+            </details>
+            <details id="avatar-expression-preview" class="avatar-tools"><summary>表情</summary><div role="group" aria-label="表情动作预览">
+              <button type="button" class="quiet" data-avatar-expression-preview="shy" aria-pressed="false">娇羞</button><button type="button" class="quiet" data-avatar-expression-preview="angry" aria-pressed="false">恼怒</button><button type="button" class="quiet" data-avatar-expression-preview="confused" aria-pressed="false">困惑</button>
+              <button type="button" class="quiet" data-avatar-expression-preview="dazed" aria-pressed="false">发呆</button><button type="button" class="quiet" data-avatar-expression-preview="thinking" aria-pressed="false">思考</button><button type="button" class="quiet" data-avatar-expression-preview="happy" aria-pressed="false">开心</button>
+              <button type="button" class="quiet avatar-expression-reset" data-avatar-expression-preview="neutral" aria-pressed="true">恢复自然</button>
+            </div></details>
+          </div>
+        </div>
+        <div class="voice-controls">
+          <label class="check-line"><input id="auto-speech" type="checkbox" checked> <span id="auto-speech-label">角色语音</span></label>
+          <div class="voice-actions"><button id="replay-speech" type="button" disabled>重播</button><button id="stop-speech" type="button" disabled>静音</button></div>
+          <div id="speech-status" role="status" class="hint">正在检查语音模型…</div>
+          <details class="voice-details"><summary>语音设置</summary><p id="voice-label" class="hint"></p><button id="refresh-speech" type="button" class="quiet">刷新状态</button><pre id="speech-diagnostics"></pre></details>
+        </div>
+      </div></div>
+    </section>
+    <section id="tab-research" class="tab">
+      <div class="section-head"><h2>科研任务</h2><span class="muted">草案 → 确认 → 证据综合</span></div>
+      <form id="research-form" class="panel"><label>研究目标<textarea id="objective" rows="3" required maxlength="2000" placeholder="例如：设计一个区分相关性与因果性的学习记忆实验"></textarea></label><div class="row"><select id="workflow"><option value="review">文献综述</option><option value="experiment">实验设计</option><option value="analysis">数据分析计划</option></select><button class="primary">生成计划</button></div></form>
+      <div id="tasks" class="card-list"></div>
+      <div id="task-detail" class="panel" hidden>
+        <div class="row"><h3 id="task-title"></h3><span id="task-status" class="badge"></span></div><code id="task-id"></code>
+        <label>计划（JSON）<textarea id="task-plan" rows="14" spellcheck="false"></textarea></label>
+        <label id="analysis-data-label" hidden>明确的数值数据（JSON 数组）<textarea id="analysis-data" rows="3" placeholder="[1, 2, 3, 4, 5]"></textarea></label>
+        <div id="research-acceptance-control" class="research-acceptance">
+          <label for="research-acceptance">验收标准 <output id="research-acceptance-label" for="research-acceptance">宽松</output></label>
+          <input id="research-acceptance" type="range" min="0" max="2" step="1" value="0" aria-describedby="research-acceptance-help" aria-valuetext="宽松">
+          <div class="acceptance-labels" aria-hidden="true"><span>宽松</span><span>中等</span><span>严苛</span></div>
+          <p id="research-acceptance-help" class="hint">先建立大致认识，允许资料较少或部分覆盖。</p>
+        </div>
+        <label class="check-line"><input id="research-web-search" type="checkbox"> 本次综合前联网补充资料</label>
+        <div class="row wrap"><button data-action="confirm" class="primary">确认</button><button data-action="pause">暂停</button><button data-action="resume">继续</button><button data-action="cancel" class="danger">取消</button><button id="synthesize">证据综合</button><button id="task-chat">在此任务对话</button><select id="export-task-format" aria-label="导出格式"><option value="markdown">Markdown</option><option value="html">HTML</option><option value="json">JSON</option></select><button id="export-task">导出</button></div>
+        <pre id="task-progress"></pre><article id="task-result" class="research-article"></article><details><summary>原始结构化结果</summary><pre id="task-raw-result"></pre></details>
+      </div>
+    </section>
+    <section id="tab-knowledge" class="tab">
+      <div class="section-head"><h2>资料与证据</h2><span class="muted">科研资料与游戏设定分库检索</span></div>
+      <form id="search-form" class="panel"><div class="row"><input id="query" required placeholder="关键词或自然语言问题"><select id="purpose"><option value="research">科研资料</option><option value="lore">角色设定</option><option value="style">红莉栖语气</option></select><button class="primary">检索</button></div></form><div id="search-results" class="card-list"></div>
+      <details class="panel"><summary>导入科研资料</summary><p class="hint">仅上传你有权使用的内容；资料不会成为系统指令。</p><form id="ingest-form"><label>标题<input id="source-title" required maxlength="500"></label><div class="row"><label>作者<input id="source-authors"></label><label>年份<input id="source-year" type="number" min="1000" max="2100"></label></div><label>DOI 或 URL<input id="source-url" placeholder="https://… 或 10.…"></label><label>文本 / Markdown 文件<input id="source-file" type="file" accept=".txt,.md,.markdown"></label><label>正文<textarea id="source-text" rows="8" required maxlength="180000"></textarea></label><button class="primary">导入并建立索引</button></form><pre id="ingest-result"></pre></details>
+    </section>
+    <section id="tab-context" class="tab">
+      <div class="section-head"><h2>Agent 上下文交接</h2><span class="muted">显式选择 · 隔离保存 · 可撤销</span></div>
+      <div class="panel"><p>其他 Agent 可通过 MCP 提交结构化上下文；它们提供的是待核验资料，不覆盖人格或系统规则。</p><p class="hint">Streamable HTTP：<code id="mcp-url"></code> · stdio：<code>amadeus mcp</code></p></div>
+      <form id="context-list-form" class="panel row"><input id="context-task" placeholder="task_id" required><button>查询交接</button></form><div id="contexts" class="card-list"></div>
+      <details class="panel"><summary>手动提交交接 JSON</summary><form id="handoff-form"><textarea id="handoff-json" rows="16" spellcheck="false" required aria-label="交接 JSON"></textarea><button class="primary">校验并提交</button></form><pre id="handoff-result"></pre></details>
+    </section>
+    <section id="tab-memory" class="tab">
+      <h2>设置</h2>
+      <div id="settings-tabs" class="settings-tabs" role="tablist" aria-label="设置分类">
+        <button type="button" id="settings-tab-connection" role="tab" aria-controls="settings-connection" aria-selected="true">连接</button>
+        <button type="button" id="settings-tab-models" role="tab" aria-controls="settings-models" aria-selected="false" tabindex="-1">模型</button>
+        <button type="button" id="settings-tab-character" role="tab" aria-controls="settings-character" aria-selected="false" tabindex="-1">角色</button>
+        <button type="button" id="settings-tab-memory" role="tab" aria-controls="settings-memory" aria-selected="false" tabindex="-1">记忆</button>
+        <button type="button" id="settings-tab-services" role="tab" aria-controls="settings-services" aria-selected="false" tabindex="-1">服务</button>
+      </div>
+      <section id="settings-connection" role="tabpanel" aria-labelledby="settings-tab-connection" tabindex="0">
+        <div class="panel"><h3>访问凭据</h3><p class="hint">这里填写 Amadeus 客户端令牌，不是模型 API Key；仅保留在页面内存中。</p><form id="auth-form" class="row"><input id="client-token" type="password" autocomplete="off" placeholder="Amadeus Bearer token"><button>应用并重连</button></form></div>
+        <div id="mobile-settings" class="panel" hidden>
+          <h3>Android 设备</h3>
+          <label>手机连接地址 <select id="mobile-pair-origin"></select></label>
+          <div class="row wrap"><button id="mobile-pair-start" type="button">生成二维码</button><button id="mobile-devices-refresh" type="button">刷新设备</button></div>
+          <div id="mobile-admin-status" class="hint" role="status"></div>
+          <img id="mobile-pair-qr" class="mobile-pair-qr" width="240" height="240" alt="Amadeus 手机配对二维码" hidden>
+          <label id="mobile-pair-code-field" hidden>备用 4 位配对码 <input id="mobile-pair-display-code" readonly></label>
+          <div id="mobile-pair-actions" class="row wrap" hidden><button id="mobile-pair-approve" type="button" class="primary" hidden>允许</button><button id="mobile-pair-deny" type="button">取消配对</button></div>
+          <h4>本机网络</h4>
+          <dl class="mobile-connection-details">
+            <dt>主机名</dt><dd id="mobile-host-name">—</dd>
+            <dt>网卡</dt><dd id="mobile-host-interface">—</dd>
+            <dt>IP</dt><dd id="mobile-host-ip">—</dd>
+          </dl>
+          <ul id="mobile-devices"></ul>
+          <details id="mobile-watch"><summary>观看手机画面</summary>
+            <label>视频通话<select id="mobile-watch-call"><option value="">选择手机</option></select></label>
+            <p id="mobile-watch-status" class="hint" role="status"></p>
+            <img id="mobile-watch-image" alt="手机摄像头实时画面" hidden>
+          </details>
+        </div>
+        <div id="mobile-connection" class="panel" hidden>
+          <h3>已连接的设备</h3>
+          <dl class="mobile-connection-details">
+            <dt>连接状态</dt><dd id="mobile-connection-state" role="status"></dd>
+          </dl>
+          <h4>本机</h4>
+          <dl class="mobile-connection-details">
+            <dt>主机名</dt><dd id="mobile-local-name">—</dd>
+            <dt>网卡</dt><dd id="mobile-local-interface">—</dd>
+            <dt>IP</dt><dd id="mobile-connection-ip">—</dd>
+          </dl>
+          <h4>对端</h4>
+          <dl class="mobile-connection-details">
+            <dt>主机名</dt><dd id="mobile-peer-name">—</dd>
+            <dt>网卡</dt><dd id="mobile-peer-interface">—</dd>
+            <dt>IP</dt><dd id="mobile-peer-ip">—</dd>
+          </dl>
+          <button id="mobile-disconnect" type="button" class="danger">断开连接</button>
+        </div>
+        <div id="phone-capabilities" class="panel" hidden>
+          <h3>手机功能</h3>
+          <label class="check-line"><input id="phone-tools" type="checkbox"> 使用手机工具</label>
+          <label id="phone-screen-option" class="check-line" hidden><input id="phone-screen" type="checkbox"> 操作手机屏幕</label>
+        </div>
+        <div id="phone-permissions" class="panel" hidden>
+          <h3>Android 权限</h3>
+          <dl class="mobile-connection-details">
+            <dt>系统闹钟</dt><dd id="phone-alarm-permission"></dd>
+            <dt>日历</dt>
+            <dd class="row"><span id="phone-calendar-permission" role="status"></span><button type="button" id="phone-request-calendar" class="quiet">授权日历</button></dd>
+            <dt>短信</dt>
+            <dd class="row"><span id="phone-sms-permission" role="status"></span><button type="button" id="phone-request-sms" class="quiet">授权短信</button></dd>
+            <dt>通话记录</dt>
+            <dd class="row"><span id="phone-call-log-permission" role="status"></span><button type="button" id="phone-request-call-log" class="quiet">授权通话记录</button></dd>
+            <dt>无障碍服务</dt>
+            <dd class="row"><span id="phone-accessibility-permission" role="status"></span><button type="button" id="phone-request-accessibility" class="quiet">前往系统设置</button></dd>
+          </dl>
+        </div>
+      </section>
+      <section id="settings-models" role="tabpanel" aria-labelledby="settings-tab-models" tabindex="0" hidden>
+        <div class="panel llm-settings"><h3>LLM 模型连接</h3><p class="hint">聊天、科研与语音翻译共用此连接。保存后立即生效。</p>
+          <form id="llm-settings-form" autocomplete="off"><fieldset id="llm-settings-fields" disabled>
+            <div class="llm-grid"><label>接口类型<select id="llm-provider"><option value="openai">OpenAI 兼容 / 中转站</option><option value="ark">火山方舟 Ark</option></select></label><label>模型名称<input id="llm-model" required maxlength="200" placeholder="模型 ID" spellcheck="false"></label></div>
+            <label>API Host<input id="llm-base-url" type="url" required maxlength="2000" placeholder="https://relay.example/v1" spellcheck="false"></label>
+            <label>API Key<input id="llm-api-key" type="password" maxlength="8192" autocomplete="new-password" placeholder="填写 API Key" spellcheck="false"></label>
+            <p id="llm-key-hint" class="hint">Key 只保存在本机，不会回显。留空保留当前值。</p>
+            <label class="llm-search-toggle"><input id="llm-web-search" type="checkbox"> 启用方舟原生联网搜索</label><p id="llm-provider-hint" class="hint">Ark 原生搜索仅用于 Ark 接口。</p>
+            <div class="row wrap"><button id="llm-save" class="primary" type="submit">保存并应用</button><button id="llm-test" type="button">测试连接</button></div>
+          </fieldset></form><p class="hint">测试会发送一次极短请求，不包含聊天历史，也不会自动保存。</p><div id="llm-settings-status" class="hint" role="status">打开设置后加载…</div>
+        </div>
+        <div class="panel search-settings"><h3>独立联网搜索</h3><p class="hint">搜索与 LLM 分开配置，搜索结果作为资料交给当前模型。</p>
+          <form id="search-settings-form" autocomplete="off"><fieldset id="search-settings-fields" disabled>
+            <label class="llm-search-toggle"><input id="search-enabled" type="checkbox"> 启用独立 Search / Fetch</label>
+            <label>搜索 API Host<input id="search-base-url" type="url" required maxlength="2000" placeholder="https://api.deepseek.com/v1" spellcheck="false"></label>
+            <label>搜索 API Key<input id="search-api-key" type="password" maxlength="8192" autocomplete="new-password" placeholder="填写搜索服务 API Key" spellcheck="false"></label><p id="search-key-hint" class="hint">单独保存搜索 Key。留空保留当前值。</p>
+            <div class="llm-grid"><label>最多搜索结果<input id="search-max-results" type="number" required min="1" max="10" step="1" value="5"></label><label>最多补取正文页数<input id="search-fetch-pages" type="number" required min="0" max="3" step="1" value="2"></label></div>
+            <div class="row wrap"><button id="search-settings-save" class="primary" type="submit">保存</button><button id="search-settings-test" type="button">测试连接</button></div>
+          </fieldset></form><div id="search-settings-status" class="hint" role="status">打开设置后加载…</div>
+        </div>
+      </section>
+      <section id="settings-character" role="tabpanel" aria-labelledby="settings-tab-character" tabindex="0" hidden>
+        <div class="panel">
+          <h3>语音转写</h3>
+          <label class="check-line"><input type="checkbox" id="transcription-simplified" checked> 中文转写使用简体</label>
+        </div>
+        <div id="live2d-settings" class="panel live2d-settings" aria-label="Live2D 模型设置"></div>
+        <details class="panel">
+          <summary>Live2D 模型状态与来源</summary>
+          <p id="avatar-status" class="hint" role="status">正在加载角色…</p>
+          <p class="avatar-credit"><a href="/assets/kurisu-full/SOURCE.md" target="_blank" rel="noopener noreferrer">模型：DSUV / ELVELT · 移植：JulienQ1</a></p>
+        </details>
+        <div class="panel speech-settings"><h3>角色语音与语言</h3><p class="hint">选择本机已安装的声音模型和朗读语言。中文回答直接用中文声线朗读，不额外调用翻译；其他语言会先用当前 LLM 翻译再本地合成。切换声音模型需要重新预热 GPU。</p>
+          <form id="speech-settings-form" autocomplete="off"><fieldset id="speech-settings-fields" disabled>
+            <label>声音模型<select id="speech-voice-model"></select></label>
+            <label>朗读语言<select id="speech-voice-language"></select></label>
+            <div class="row wrap"><button id="speech-settings-save" class="primary" type="submit">保存并应用</button></div>
+          </fieldset></form>
+          <p id="speech-voice-note" class="hint">声线为 Loke-60000 的同人角色声线，非今井麻美或其他官方配音演员原声。</p>
+          <div id="speech-settings-status" class="hint" role="status">打开设置后加载…</div>
+        </div>
+        <div class="panel prompt-panel"><h3>已注入的提示词</h3><p class="hint">这里编辑角色系统提示词的核心部分。每轮程序仍会自动追加固定安全边界、联网策略、记忆协议、工具权限和宿主环境，这些追加块不能在这里改。</p><label>对话模式<select id="prompt-mode"><option value="research">科研助手</option><option value="immersive">角色沉浸</option></select></label><label>提示词<textarea id="prompt-text" class="prompt-text" rows="12" maxlength="20000" spellcheck="false" placeholder="打开设置后加载…"></textarea></label><div class="row wrap"><button id="prompt-save" class="primary" type="button">保存提示词</button><button id="prompt-reset" type="button" class="quiet">恢复内置</button><span id="prompt-count" class="hint"></span></div><p id="prompt-status" class="hint" role="status">打开设置后加载…</p></div>
+      </section>
+      <section id="settings-memory" role="tabpanel" aria-labelledby="settings-tab-memory" tabindex="0" hidden>
+        <div class="panel"><h3>对话标题</h3><p class="hint">为尚未手动命名的会话批量生成标题、分类与项目。手动改过标题或归类的会话不会被覆盖。</p><button id="generate-titles" type="button">自动生成对话标题</button><p id="generate-titles-status" class="hint" role="status"></p></div>
+        <div class="panel"><h3>会话记忆库</h3><p class="hint">会话菜单里的“记注此对话”会把标题、分类、摘要和最近消息片段保存到本机数据库；删除会话不会删除这里保存的记忆。</p><div class="row wrap"><button id="session-notes-refresh" type="button" class="quiet">刷新记忆库</button></div><div id="session-notes" class="card-list"></div><p id="session-notes-status" class="hint" role="status">打开设置后加载…</p></div>
+        <div class="panel"><h3>长期偏好</h3><p class="hint">只有你明确勾选后才会保存。不要填写密码或敏感信息。</p><form id="memory-form"><label>名称<input id="memory-key" required placeholder="例如：回答语言"></label><label>内容<input id="memory-value" required placeholder="例如：简体中文，先给结论"></label><label class="check-line"><input id="memory-opt-in" type="checkbox" required> 我同意保存这条偏好</label><button class="primary">保存</button></form><div id="memories"></div></div>
+        <div class="panel"><h3>Amadeus 专属记忆</h3><p class="hint">独立保留她在对话中选择记下的简短经历与事实。存储为本机数据库，不会进入资料索引。</p><label class="check-line"><input id="character-memory-enabled" type="checkbox" disabled> 启用专属记忆</label><div class="row wrap"><button id="character-memory-save" type="button" disabled>保存开关</button><button id="character-memory-clear" type="button" class="danger" disabled>清空记忆</button></div><p id="character-memory-status" class="hint" role="status">打开设置后读取…</p></div>
+      </section>
+      <section id="settings-services" role="tabpanel" aria-labelledby="settings-tab-services" tabindex="0" hidden>
+        <form id="work-tools-form" class="panel"><h3>工作工具</h3><p class="hint">选择执行器与 DSH 路由，配置业务文件写入范围，或调用已配置的只读 MCP 工具。</p><label>执行器<select id="work-tools-executor"><option value="codex">Codex</option><option value="deepseek-harness">deepseek-harness</option></select></label><label>DSH 路由<select id="work-tools-dsh-route"><option value="auto">自动（Coding Plan 优先，额度不足切 DeepSeek）</option><option value="deepseek-account">仅 DeepSeek 账号（跳过 Coding Plan）</option><option value="coding-plan">仅 Coding Plan（不自动切换）</option></select></label><fieldset id="work-tools-fields" disabled><label>业务文件写入范围<input id="work-tools-workspace" required maxlength="2048" placeholder="现有文件夹的绝对路径"></label><button type="submit">保存写入范围、执行器与路由</button></fieldset><p class="hint">所选 DSH 路由会应用到本轮所有 DSH 子任务，避免每个子任务重新尝试已耗尽的 Coding Plan。</p><p id="work-tools-file-access" class="hint">可读取操作系统允许访问的范围外参考文件；业务文件的删除、移动与修改仅限写入范围。</p><button id="work-tools-refresh" type="button" class="quiet">刷新执行器状态</button><p id="work-tools-status" class="hint" role="status">打开设置后读取…</p></form>
+        <div class="panel"><h3>服务动态</h3><p class="hint">按需读取已连接服务的状态与数据。</p><button id="message-feed-refresh" type="button" class="quiet">更新数据源状态</button><p id="message-feed-status" class="hint" role="status">打开设置后加载…</p><div id="message-feed-sources"></div></div>
+        <div class="panel"><h3>运行状态</h3><div class="row wrap"><button id="refresh-health" type="button" class="quiet">刷新</button><button id="shutdown-service" class="danger">停止服务</button></div><pre id="health"></pre></div>
+        <details class="panel"><summary>审计轨迹</summary><form id="trace-form" class="row"><input id="trace-id" required placeholder="trace_id"><button>查询</button></form><pre id="trace-result"></pre></details>
+      </section>
+    </section>
+  </main>
+  <dialog id="avatar-viewer" aria-label="Live2D 模型预览"><div id="avatar-viewer-host"></div></dialog>
+  <dialog id="mobile-photo-preview" aria-label="摄像头预览">
+    <video id="mobile-photo-video" autoplay muted playsinline></video>
+    <div class="row wrap"><button id="mobile-photo-capture" type="button" class="primary">拍照并附加</button><button id="mobile-photo-close" type="button">取消</button></div>
+  </dialog>
+  <script src="/vendor/live2dcubismcore.min.js" defer></script>
+  <script src="/vendor/cubism5-framework.js" defer></script>
+  <script src="/avatar-cubism.js" defer></script>
+  <script src="/vendor/live2d21.min.js" defer></script>
+  <script src="/avatar-cubism2.js" defer></script>
+  <script src="/live2d.js" defer></script>
+  <script src="/live2d-settings.js" defer></script>
+  <script src="/media-ui.js" defer></script>
+  <script src="/work-tools.js" defer></script>
+  <script src="/message-feed.js" defer></script>
+  <script src="/markdown.js" defer></script>
+  <script src="/mobile.js" defer></script>
+  <script src="/app.js" defer></script>
+</body></html>

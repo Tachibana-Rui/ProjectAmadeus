@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/yyxcnasd/amadeus-for-dsh",
+  "commit": "f86a52f6714b44566a52970347881fbf2b946643",
+  "source_base": "https://raw.githubusercontent.com/yyxcnasd/amadeus-for-dsh/f86a52f6714b44566a52970347881fbf2b946643/",
+  "files": [
+    {"source": "plugin/web/vendor/live2d21.min.js", "target": "vendor/live2d21.min.js", "size": 129055, "sha256": "96cd98047edc7ff319c35c344ede4dc62a286d3c7e1173e5365e7a7ea6bad69e"},
+    {"source": "assets/live2d/kurisu/kurisu.model.json", "target": "assets/kurisu/kurisu.model.json", "size": 128, "sha256": "8301d4c1281922441ef60917ec29f4c97602f17a582067a903b0bf8906e9bd16"},
+    {"source": "assets/live2d/kurisu/kurisu.moc", "target": "assets/kurisu/kurisu.moc", "size": 93751, "sha256": "712e77e12042c32fd5214977d71eafb34a7660aef0b162c8e380402516112cec"},
+    {"source": "assets/live2d/kurisu/kurisu.2048/texture_00.png", "target": "assets/kurisu/kurisu.2048/texture_00.png", "size": 2508028, "sha256": "747f490be4955115b0bf5c9f9c1d2453553733d229f98059e7d8498503a1c333"},
+    {"source": "LICENSE", "target": "vendor/amadeus-for-dsh-LICENSE.txt", "size": 1065, "sha256": "f39e2164dacb707d9f7df51f84b8d71ea3675b1247213798b01c127b3319d00d"}
+  ]
+}

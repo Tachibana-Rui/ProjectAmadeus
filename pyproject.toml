@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "project-amadeus"
+version = "0.2.0"
+description = "Kurisu-inspired research assistant, provenance-aware RAG and MCP collaboration"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.12,<3",
+]
+
+[project.optional-dependencies]
+vector = [
+    "qdrant-client[fastembed]>=1.14.2,<2",
+]
+dev = [
+    "pytest>=8.4,<9",
+    "ruff==0.16.6",
+    "mypy==2.3.1",
+]
+app = [
+    "anyio==4.12.1",
+    "fastapi==0.141.1",
+    "starlette==1.6.0",
+    "uvicorn==0.34.3",
+    "httpx==0.28.1",
+    "opencc==1.4.2",
+    "mcp==2.1.1",
+    "pypdf==6.17.0",
+    "pillow==12.3.0",
+    "qrcode==8.2",
+    "psutil==5.9.7",
+]
+
+[project.scripts]
+amadeus-corpus = "amadeus_corpus.cli:main"
+amadeus = "amadeus.cli:main"
+amadeus-eval = "amadeus.evaluation:main"
+
+[project.gui-scripts]
+amadeus-review = "amadeus_corpus.gui:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+amadeus = ["web/*.html", "web/*.css", "web/*.js", "node/*.mjs"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src/amadeus"]
+ignore_missing_imports = true
+check_untyped_defs = true
+follow_imports = "silent"
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "timeout_seconds": 240.0,
+  "device": "cuda",
+  "voice_model": "christina-1.5",
+  "language": "ja"
+}
