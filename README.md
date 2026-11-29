@@ -1,5 +1,7 @@
 # Project Amadeus
 
+<img src="src/amadeus/web/assets/amadeus_logo_colored.webp" alt="Amadeus Logo" width="220">
+
 Project Amadeus 是受《命运石之门》启发的自托管对话和科研助手。电脑端运行服务、连接你选择的语言模型，并在浏览器里显示牧濑红莉栖的 Live2D 形象。同一套服务也可以配对 [Android 客户端](https://github.com/Tachibana-Rui/ProjectAmadeus_Android)，在手机上继续使用。
 
 ## 主要功能

@@ -63,7 +63,11 @@ aside#rail{
   border-right:1px solid var(--line);
   z-index:40;
 }
-.brand{padding:2px 4px 0;color:var(--text);font-size:20px;font-weight:600;text-align:center}
+.brand{display:flex;justify-content:center;padding:2px 4px 0}
+.brand-logo{display:block;width:min(100%,142px);height:auto}
+.mobile-chat-logo{display:none}
+.phone-capabilities-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.phone-capabilities-heading img{width:68px;height:auto}
 nav{display:grid;gap:4px}
 nav button{
   width:100%;padding:10px 12px;border:0;border-radius:10px;
@@ -667,6 +671,10 @@ fieldset:disabled{opacity:.6}
   #rail-toggle{display:grid;position:sticky;top:calc(12px + env(safe-area-inset-top));z-index:38;margin-bottom:16px}
   .settings-tabs{top:calc(54px + env(safe-area-inset-top))}
   .chat-active #rail-toggle{position:fixed;left:calc(12px + env(safe-area-inset-left));margin:0}
+  .chat-active .mobile-chat-logo{
+    display:block;position:fixed;top:calc(4px + env(safe-area-inset-top));left:50%;z-index:3;
+    width:76px;height:auto;transform:translateX(-50%);pointer-events:none;
+  }
   #notice{position:relative;z-index:35}
   .chat-active #notice{margin-top:44px}
   main{padding:calc(12px + env(safe-area-inset-top)) 18px 32px}

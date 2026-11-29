@@ -47,7 +47,16 @@ amadeus-review = "amadeus_corpus.gui:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-amadeus = ["web/*.html", "web/*.css", "web/*.js", "node/*.mjs"]
+amadeus = [
+    "web/*.html", "web/*.css", "web/*.js", "node/*.mjs",
+    "web/assets/amadeus_logo_colored.webp",
+    "web/assets/avatar-manifest.json",
+    "web/assets/kurisu/*", "web/assets/kurisu/kurisu.2048/*",
+    "web/assets/kurisu-full/kurisu.*", "web/assets/kurisu-full/textures/*",
+    "web/assets/kurisu-full/fullbody-manifest.json",
+    "web/assets/kurisu-full/SOURCE.md", "web/assets/kurisu-full/LICENSE-*.txt",
+    "web/vendor/*",
+]
 
 [tool.ruff]
 target-version = "py311"

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#060607">
-  <title>Amadeus</title><link rel="stylesheet" href="/style.css">
+  <title>Amadeus</title><link rel="icon" type="image/webp" href="/assets/amadeus_logo_colored.webp"><link rel="stylesheet" href="/style.css">
 </head>
 <body class="chat-active">
   <div id="rail-backdrop" hidden></div>
   <aside id="rail">
-    <div class="brand">Amadeus</div>
+    <div class="brand"><img class="brand-logo" src="/assets/amadeus_logo_colored.webp" alt="Amadeus" width="474" height="325"></div>
     <button id="new-session" class="primary wide">＋ 新建对话</button>
     <nav aria-label="工作区">
       <button data-tab="chat" class="selected">对话</button>
@@ -22,6 +22,7 @@
   </aside>
   <main>
     <button id="rail-toggle" class="icon-button" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="rail">☰</button>
+    <img class="mobile-chat-logo" src="/assets/amadeus_logo_colored.webp" alt="Amadeus" width="474" height="325">
     <div id="notice" role="status" hidden></div>
     <section id="tab-chat" class="tab active">
       <div class="chat-layout"><div class="dialogue-column">
@@ -237,7 +238,9 @@
           <button id="mobile-disconnect" type="button" class="danger">断开连接</button>
         </div>
         <div id="phone-capabilities" class="panel" hidden>
-          <h3>手机功能</h3>
+          <div class="phone-capabilities-heading">
+            <h3>手机功能</h3><img src="/assets/amadeus_logo_colored.webp" alt="" width="474" height="325">
+          </div>
           <label class="check-line"><input id="phone-tools" type="checkbox"> 使用手机工具</label>
           <label id="phone-screen-option" class="check-line" hidden><input id="phone-screen" type="checkbox"> 操作手机屏幕</label>
         </div>
