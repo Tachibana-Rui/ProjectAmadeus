@@ -57,6 +57,15 @@ def retrieval_document(record: CorpusSegment) -> str:
     return f"冈部伦太郎视角旁白：{record.text}"
 
 
+def point_payload(record: CorpusSegment, document: str) -> dict:
+    fields = {
+        "segment_id", "source_file", "source_sha256", "source_line", "line_segment_index", "kind",
+        "speaker_id", "speaker_name", "speaker_confidence", "dialogue_mode", "attribution_model",
+        "attribution_method", "text", "validation_status",
+    }
+    return {**record.model_dump(mode="json", include=fields), "document": document}
+
+
 def _point_id(segment_id: str) -> str:
     return str(uuid.UUID(hex=segment_id))
 
@@ -168,23 +177,7 @@ def build_vector_store(
                             values=sparse.values.tolist(),
                         ),
                     },
-                    payload={
-                        "segment_id": record.segment_id,
-                        "source_file": record.source_file,
-                        "source_sha256": record.source_sha256,
-                        "source_line": record.source_line,
-                        "line_segment_index": record.line_segment_index,
-                        "kind": record.kind.value,
-                        "speaker_id": record.speaker_id,
-                        "speaker_name": record.speaker_name,
-                        "speaker_confidence": record.speaker_confidence,
-                        "dialogue_mode": record.dialogue_mode,
-                        "attribution_model": record.attribution_model,
-                        "attribution_method": record.attribution_method,
-                        "text": record.text,
-                        "document": document,
-                        "validation_status": record.validation_status.value,
-                    },
+                    payload=point_payload(record, document),
                 )
             )
         client.upsert(collection_name=collection_name, points=points, wait=True)

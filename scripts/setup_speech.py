@@ -133,10 +133,18 @@ def verified_file(path: Path, entry: dict) -> bool:
     return blob_digest.hexdigest() == entry.get("blobId")
 
 
-def install_dependencies(speech_env: Path) -> None:
+def install_dependencies(speech_env: Path, *, asr_only: bool = False) -> None:
     python = speech_env / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     if not python.is_file():
         venv.EnvBuilder(with_pip=True, system_site_packages=True).create(speech_env)
+    if asr_only:
+        subprocess.run([str(python), "-m", "pip", "install", "--disable-pip-version-check",
+                        "faster-whisper==1.2.1"], check=True)
+        subprocess.run([str(python), "-c", "from faster_whisper import WhisperModel"], check=True)
+        (speech_env / "amadeus_asr_ready.json").write_text(
+            json.dumps({"faster_whisper": "1.2.1"}), encoding="utf-8")
+        print("ASR dependencies verified.", flush=True)
+        return
     subprocess.run([
         str(python), "-m", "pip", "install", "--disable-pip-version-check",
         "qwen-tts==0.1.1", "faster-whisper==1.2.1",
@@ -183,16 +191,20 @@ def download_models(models: tuple[tuple[str, str, str], ...] | None = None) -> N
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--models-only", action="store_true")
-    parser.add_argument("--dependencies-only", action="store_true")
-    parser.add_argument("--tts-only", action="store_true",
-                        help="Download only the TTS voice checkpoints (both versions), not ASR.")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--models-only", action="store_true")
+    scope.add_argument("--dependencies-only", action="store_true")
+    features = parser.add_mutually_exclusive_group()
+    features.add_argument("--tts-only", action="store_true",
+                          help="Download only the TTS voice checkpoints (both versions), not ASR.")
+    features.add_argument("--asr-only", action="store_true",
+                          help="Install CPU speech recognition without Torch or TTS checkpoints.")
     args = parser.parse_args()
     speech_env = ROOT / ".venv-speech"
     if not args.models_only:
-        install_dependencies(speech_env)
+        install_dependencies(speech_env, asr_only=args.asr_only)
     if not args.dependencies_only:
-        selected = TTS_MODELS if args.tts_only else (*TTS_MODELS, ASR_MODEL)
+        selected = (ASR_MODEL,) if args.asr_only else TTS_MODELS if args.tts_only else (*TTS_MODELS, ASR_MODEL)
         download_models(selected)
     print("Speech setup complete.", flush=True)
 

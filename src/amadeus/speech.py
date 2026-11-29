@@ -127,26 +127,31 @@ class SpeechService:
         }
 
     def status(self) -> dict[str, Any]:
-        dependencies = self.python.is_file() and (self.root / ".venv-speech/amadeus_speech_ready.json").is_file()
+        tts_dependencies = self.python.is_file() and (self.root / ".venv-speech/amadeus_speech_ready.json").is_file()
+        asr_dependencies = tts_dependencies or (
+            self.python.is_file() and (self.root / ".venv-speech/amadeus_asr_ready.json").is_file())
         common = "config_error" if self._config_error else "disabled" if not self.enabled else (
-            "closed" if self._closed else "dependencies_missing" if not dependencies else "ready")
+            "closed" if self._closed else "ready")
         tts_ready = self._model_ready(self.voice_model)
         asr_ready = self._files_ready("whisper-small", ASR_FILES)
         installed = {model.id: self._model_ready(model) for model in voices.MODELS}
-        def state(ready: bool) -> str:
-            return common if common != "ready" else "ready" if ready else "model_missing"
+        def state(dependencies: bool, ready: bool) -> str:
+            if common != "ready":
+                return common
+            return "dependencies_missing" if not dependencies else "ready" if ready else "model_missing"
+        tts_state, asr_state = state(tts_dependencies, tts_ready), state(asr_dependencies, asr_ready)
         return {
             "busy": self._lock.locked(),
             "tts": {**self._diagnostics, **self.voice_profile(),
-                    "ready": state(tts_ready) == "ready" and not self._warm_error,
-                    "status": self._warm_error or state(tts_ready),
+                    "ready": tts_state == "ready" and not self._warm_error,
+                    "status": self._warm_error or tts_state,
                     "character_voice": True, "official_voice": False, "local": True, "streaming": True,
                     "warming": bool(self._warm_task and not self._warm_task.done()),
                     "warmed": bool(self._diagnostics.get("loaded")),
                     "requested_device": self.device, "warmup_error": self._warm_error,
                     "models": voices.public_catalog(installed),
                     "selected": {"model": self.voice_model.id, "language": self.voice_language.code}},
-            "asr": {"ready": state(asr_ready) == "ready", "status": state(asr_ready),
+            "asr": {"ready": asr_state == "ready", "status": asr_state,
                     "languages": ["auto", "zh", "ja", "en"], "local": True},
             "limits": {"tts_max_chars": MAX_TEXT_CHARS, "audio_max_bytes": MAX_AUDIO_BYTES,
                        "audio_max_seconds": MAX_AUDIO_SECONDS},

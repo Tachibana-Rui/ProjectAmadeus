@@ -1,0 +1,460 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "name": "BAAI/bge-small-zh-v1.5",
+      "repository": "Qdrant/bge-small-zh-v1.5",
+      "revision": "46fbe35fd4374a00fee7de77dfddaeb6dd6a2c59",
+      "snapshot_directory": "models/fastembed/models--Qdrant--bge-small-zh-v1.5/snapshots/46fbe35fd4374a00fee7de77dfddaeb6dd6a2c59",
+      "reference_file": "models/fastembed/models--Qdrant--bge-small-zh-v1.5/refs/main",
+      "files": [
+        {
+          "path": "config.json",
+          "bytes": 739,
+          "url": "https://huggingface.co/Qdrant/bge-small-zh-v1.5/resolve/46fbe35fd4374a00fee7de77dfddaeb6dd6a2c59/config.json",
+          "algorithm": "git_blob_sha1",
+          "digest": "60938626ad1097a0c1a14be4f8340e32c714a056"
+        },
+        {
+          "path": "model_optimized.onnx",
+          "bytes": 94781076,
+          "url": "https://huggingface.co/Qdrant/bge-small-zh-v1.5/resolve/46fbe35fd4374a00fee7de77dfddaeb6dd6a2c59/model_optimized.onnx",
+          "algorithm": "sha256",
+          "digest": "1294ea4b6331115a353d81f96b85e8c8d7fdcc284453d5b2fab5b016230aad38"
+        },
+        {
+          "path": "ort_config.json",
+          "bytes": 1234,
+          "url": "https://huggingface.co/Qdrant/bge-small-zh-v1.5/resolve/46fbe35fd4374a00fee7de77dfddaeb6dd6a2c59/ort_config.json",
+          "algorithm": "git_blob_sha1",
+          "digest": "31d3edac186bcfc7fb617662b7e0f750c7fef47a"
+        },
+        {
+          "path": "special_tokens_map.json",
+          "bytes": 125,
+          "url": "https://huggingface.co/Qdrant/bge-small-zh-v1.5/resolve/46fbe35fd4374a00fee7de77dfddaeb6dd6a2c59/special_tokens_map.json",
+          "algorithm": "git_blob_sha1",
+          "digest": "a8b3208c2884c4efb86e49300fdd3dc877220cdf"
+        },
+        {
+          "path": "tokenizer.json",
+          "bytes": 439125,
+          "url": "https://huggingface.co/Qdrant/bge-small-zh-v1.5/resolve/46fbe35fd4374a00fee7de77dfddaeb6dd6a2c59/tokenizer.json",
+          "algorithm": "git_blob_sha1",
+          "digest": "cdb3043fc938fc918c06e66cf704c2ba58f88747"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "bytes": 367,
+          "url": "https://huggingface.co/Qdrant/bge-small-zh-v1.5/resolve/46fbe35fd4374a00fee7de77dfddaeb6dd6a2c59/tokenizer_config.json",
+          "algorithm": "git_blob_sha1",
+          "digest": "3a59388f0fd1bd22dec2ce7902c1be8e1fb84107"
+        },
+        {
+          "path": "vocab.txt",
+          "bytes": 109540,
+          "url": "https://huggingface.co/Qdrant/bge-small-zh-v1.5/resolve/46fbe35fd4374a00fee7de77dfddaeb6dd6a2c59/vocab.txt",
+          "algorithm": "git_blob_sha1",
+          "digest": "ca4f9781030019ab9b253c6dcb8c7878b6dc87a5"
+        }
+      ]
+    },
+    {
+      "name": "Qdrant/bm25",
+      "repository": "Qdrant/bm25",
+      "revision": "22b8d2af71a76161e18dd432d2cee0eefa66e412",
+      "snapshot_directory": "models/fastembed/models--Qdrant--bm25/snapshots/22b8d2af71a76161e18dd432d2cee0eefa66e412",
+      "reference_file": "models/fastembed/models--Qdrant--bm25/refs/main",
+      "files": [
+        {
+          "path": "config.json",
+          "bytes": 2,
+          "url": "https://huggingface.co/Qdrant/bm25/resolve/22b8d2af71a76161e18dd432d2cee0eefa66e412/config.json",
+          "algorithm": "git_blob_sha1",
+          "digest": "9e26dfeeb6e641a33dae4961196235bdb965b21b"
+        },
+        {
+          "path": "arabic.txt",
+          "bytes": 6348,
+          "url": "https://huggingface.co/Qdrant/bm25/resolve/22b8d2af71a76161e18dd432d2cee0eefa66e412/arabic.txt",
+          "algorithm": "git_blob_sha1",
+          "digest": "ee3a26e793f8ab69a44b30332708cc122b258b51"
+        },
+        {
+          "path": "danish.txt",
+          "bytes": 424,
+          "url": "https://huggingface.co/Qdrant/bm25/resolve/22b8d2af71a76161e18dd432d2cee0eefa66e412/danish.txt",
+          "algorithm": "git_blob_sha1",
+          "digest": "d3edc6757912e3d83acfa241859c4a1bdb6005ad"
+        },
+        {
+          "path": "dutch.txt",
+          "bytes": 453,
+          "url": "https://huggingface.co/Qdrant/bm25/resolve/22b8d2af71a76161e18dd432d2cee0eefa66e412/dutch.txt",
+          "algorithm": "git_blob_sha1",
+          "digest": "cafa0324b53763f7efadda5b0f3d0321ffa7ab38"
+        },
+        {
+          "path": "english.txt",
+          "bytes": 936,
+          "url": "https://huggingface.co/Qdrant/bm25/resolve/22b8d2af71a76161e18dd432d2cee0eefa66e412/english.txt",
+          "algorithm": "git_blob_sha1",
+          "digest": "1280aa3b08d64b846272b2d23314377200db36e9"
+        },
+        {
+          "path": "finnish.txt",
+          "bytes": 1579,
+          "url": "https://huggingface.co/Qdrant/bm25/resolve/22b8d2af71a76161e18dd432d2cee0eefa66e412/finnish.txt",
+          "algorithm": "git_blob_sha1",
+          "digest": "47ee200f6781ddfdb31af37e317e1f05d10a04ff"
+        },
+        {
+          "path": "french.txt",
+          "bytes": 813,
+          "url": "https://huggingface.co/Qdrant/bm25/resolve/22b8d2af71a76161e18dd432d2cee0eefa66e412/french.txt",
+          "algorithm": "git_blob_sha1",
+          "digest": "00af58791541ed63f33c98207199f6b32727f571"
+        },
+        {
+          "path": "german.txt",
+          "bytes": 1362,
+          "url": "https://huggingface.co/Qdrant/bm25/resolve/22b8d2af71a76161e18dd432d2cee0eefa66e412/german.txt",
+          "algorithm": "git_blob_sha1",
+          "digest": "c2241d0ee7bbc192abe3b56efffb75f29a29e185"
+        },
+        {
+          "path": "greek.txt",
+          "bytes": 2167,
+          "url": "https://huggingface.co/Qdrant/bm25/resolve/22b8d2af71a76161e18dd432d2cee0eefa66e412/greek.txt",
+          "algorithm": "git_blob_sha1",
+          "digest": "9d08b144659c4ae804bb84a624e1248bb2b90e40"
+        },
+        {
+          "path": "hungarian.txt",
+          "bytes": 1227,
+          "url": "https://huggingface.co/Qdrant/bm25/resolve/22b8d2af71a76161e18dd432d2cee0eefa66e412/hungarian.txt",
+          "algorithm": "git_blob_sha1",
+          "digest": "94e9f9a0b07a68aeff30605fc445db71f63be630"
+        },
+        {
+          "path": "italian.txt",
+          "bytes": 1654,
+          "url": "https://huggingface.co/Qdrant/bm25/resolve/22b8d2af71a76161e18dd432d2cee0eefa66e412/italian.txt",
+          "algorithm": "git_blob_sha1",
+          "digest": "6ee02b51fb1711625c1de28595615cdecba4de7c"
+        },
+        {
+          "path": "norwegian.txt",
+          "bytes": 851,
+          "url": "https://huggingface.co/Qdrant/bm25/resolve/22b8d2af71a76161e18dd432d2cee0eefa66e412/norwegian.txt",
+          "algorithm": "git_blob_sha1",
+          "digest": "9ac1abbb6cba1fb3159caa6d88b25543b9080031"
+        },
+        {
+          "path": "portuguese.txt",
+          "bytes": 1286,
+          "url": "https://huggingface.co/Qdrant/bm25/resolve/22b8d2af71a76161e18dd432d2cee0eefa66e412/portuguese.txt",
+          "algorithm": "git_blob_sha1",
+          "digest": "eb53a8fc2544b16d2a849d98e26c6e34bf07bdb0"
+        },
+        {
+          "path": "romanian.txt",
+          "bytes": 1910,
+          "url": "https://huggingface.co/Qdrant/bm25/resolve/22b8d2af71a76161e18dd432d2cee0eefa66e412/romanian.txt",
+          "algorithm": "git_blob_sha1",
+          "digest": "45651c90ec7ea5b26c51ea9a11fddafb00652190"
+        },
+        {
+          "path": "russian.txt",
+          "bytes": 1235,
+          "url": "https://huggingface.co/Qdrant/bm25/resolve/22b8d2af71a76161e18dd432d2cee0eefa66e412/russian.txt",
+          "algorithm": "git_blob_sha1",
+          "digest": "ecb83d4a7f393b67b054b44e337d683b2ff2d973"
+        },
+        {
+          "path": "spanish.txt",
+          "bytes": 2176,
+          "url": "https://huggingface.co/Qdrant/bm25/resolve/22b8d2af71a76161e18dd432d2cee0eefa66e412/spanish.txt",
+          "algorithm": "git_blob_sha1",
+          "digest": "6a7d50cc633609c8bc2da53c3dac9a015c248b62"
+        },
+        {
+          "path": "swedish.txt",
+          "bytes": 559,
+          "url": "https://huggingface.co/Qdrant/bm25/resolve/22b8d2af71a76161e18dd432d2cee0eefa66e412/swedish.txt",
+          "algorithm": "git_blob_sha1",
+          "digest": "742bb6263b99fb2ea6e1e3624a65eb2799a1e24c"
+        },
+        {
+          "path": "turkish.txt",
+          "bytes": 260,
+          "url": "https://huggingface.co/Qdrant/bm25/resolve/22b8d2af71a76161e18dd432d2cee0eefa66e412/turkish.txt",
+          "algorithm": "git_blob_sha1",
+          "digest": "5a48ccce0737bb38cb99cafa1f8d3d0ce34e7488"
+        }
+      ]
+    },
+    {
+      "name": "faster-whisper-small",
+      "repository": "Systran/faster-whisper-small",
+      "revision": "536b0662742c02347bc0e980a01041f333bce120",
+      "snapshot_directory": "models/speech/whisper-small",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 1998,
+          "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/README.md",
+          "algorithm": "git_blob_sha1",
+          "digest": "16511f6106ead2fbc3a1480957a217c2661a5a98"
+        },
+        {
+          "path": "config.json",
+          "bytes": 2370,
+          "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/config.json",
+          "algorithm": "git_blob_sha1",
+          "digest": "e5047537059bd8f182d9ca64c470201585015187"
+        },
+        {
+          "path": "model.bin",
+          "bytes": 483546902,
+          "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/model.bin",
+          "algorithm": "sha256",
+          "digest": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671"
+        },
+        {
+          "path": "tokenizer.json",
+          "bytes": 2203239,
+          "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/tokenizer.json",
+          "algorithm": "git_blob_sha1",
+          "digest": "7818adb6de9fa3064d3ff81226fdd675be1f6344"
+        },
+        {
+          "path": "vocabulary.txt",
+          "bytes": 459861,
+          "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/vocabulary.txt",
+          "algorithm": "git_blob_sha1",
+          "digest": "c9074644d9d1205686f16d411564729461324b75"
+        }
+      ]
+    },
+    {
+      "name": "christina-TTS-1.5",
+      "repository": "Loke-60000/christina-TTS-1.5",
+      "revision": "dec959661e3f30d2febffeea816e4d8c9db72c1a",
+      "snapshot_directory": "models/speech/christina-1.5",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 3060,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS-1.5/resolve/dec959661e3f30d2febffeea816e4d8c9db72c1a/README.md",
+          "algorithm": "git_blob_sha1",
+          "digest": "355d7846cdf8eaadddb3f6a469f1428a6299908e"
+        },
+        {
+          "path": "config.json",
+          "bytes": 4872,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS-1.5/resolve/dec959661e3f30d2febffeea816e4d8c9db72c1a/config.json",
+          "algorithm": "git_blob_sha1",
+          "digest": "c78c8292a8724c6e878bba6f1bb33ec2b4343864"
+        },
+        {
+          "path": "generation_config.json",
+          "bytes": 245,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS-1.5/resolve/dec959661e3f30d2febffeea816e4d8c9db72c1a/generation_config.json",
+          "algorithm": "git_blob_sha1",
+          "digest": "1872b16d4535564abf2db5d6debe6cddd82b7f2e"
+        },
+        {
+          "path": "merges.txt",
+          "bytes": 1671839,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS-1.5/resolve/dec959661e3f30d2febffeea816e4d8c9db72c1a/merges.txt",
+          "algorithm": "git_blob_sha1",
+          "digest": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+        },
+        {
+          "path": "model.safetensors",
+          "bytes": 1811626544,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS-1.5/resolve/dec959661e3f30d2febffeea816e4d8c9db72c1a/model.safetensors",
+          "algorithm": "sha256",
+          "digest": "365c3a3cf1db1b3a0cce040414553310c727a2e8d6077d4bdb61057cf015c0cc"
+        },
+        {
+          "path": "preprocessor_config.json",
+          "bytes": 127,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS-1.5/resolve/dec959661e3f30d2febffeea816e4d8c9db72c1a/preprocessor_config.json",
+          "algorithm": "git_blob_sha1",
+          "digest": "0525dd953bb9241912f7147666f0d535165d5d4f"
+        },
+        {
+          "path": "speaker_embedding.safetensors",
+          "bytes": 27376,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS-1.5/resolve/dec959661e3f30d2febffeea816e4d8c9db72c1a/speaker_embedding.safetensors",
+          "algorithm": "sha256",
+          "digest": "695200d52f2a20c1fabbabd0f3534c6ae873c446996f49ec955857b2a087c6de"
+        },
+        {
+          "path": "speech_tokenizer/config.json",
+          "bytes": 2336,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS-1.5/resolve/dec959661e3f30d2febffeea816e4d8c9db72c1a/speech_tokenizer/config.json",
+          "algorithm": "git_blob_sha1",
+          "digest": "06cc8dc4c5ec8a1929086b71b98c313020d9268b"
+        },
+        {
+          "path": "speech_tokenizer/configuration.json",
+          "bytes": 76,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS-1.5/resolve/dec959661e3f30d2febffeea816e4d8c9db72c1a/speech_tokenizer/configuration.json",
+          "algorithm": "git_blob_sha1",
+          "digest": "ab58e2eaf53cd14a1a2a7527d9261ceea93a24cd"
+        },
+        {
+          "path": "speech_tokenizer/model.safetensors",
+          "bytes": 682293092,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS-1.5/resolve/dec959661e3f30d2febffeea816e4d8c9db72c1a/speech_tokenizer/model.safetensors",
+          "algorithm": "sha256",
+          "digest": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+        },
+        {
+          "path": "speech_tokenizer/preprocessor_config.json",
+          "bytes": 234,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS-1.5/resolve/dec959661e3f30d2febffeea816e4d8c9db72c1a/speech_tokenizer/preprocessor_config.json",
+          "algorithm": "git_blob_sha1",
+          "digest": "ba40914f4f49ab98a8ca545d4892ef7291a39592"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "bytes": 7344,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS-1.5/resolve/dec959661e3f30d2febffeea816e4d8c9db72c1a/tokenizer_config.json",
+          "algorithm": "git_blob_sha1",
+          "digest": "6ff9fd60cc623bb54bbd603cbd418c97a11528d7"
+        },
+        {
+          "path": "vocab.json",
+          "bytes": 2776833,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS-1.5/resolve/dec959661e3f30d2febffeea816e4d8c9db72c1a/vocab.json",
+          "algorithm": "git_blob_sha1",
+          "digest": "4783fe10ac3adce15ac8f358ef5462739852c569"
+        }
+      ]
+    },
+    {
+      "name": "christina-TTS",
+      "repository": "Loke-60000/christina-TTS",
+      "revision": "e370ab6e7d2c0fbf282aa4904b0f82d3745e4552",
+      "snapshot_directory": "models/speech/christina-jp",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 3018,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS/resolve/e370ab6e7d2c0fbf282aa4904b0f82d3745e4552/README.md",
+          "algorithm": "git_blob_sha1",
+          "digest": "7c9c6e29ac6102dc7be556401b93dcc3100b6b3d"
+        },
+        {
+          "path": "added_tokens.json",
+          "bytes": 904,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS/resolve/e370ab6e7d2c0fbf282aa4904b0f82d3745e4552/added_tokens.json",
+          "algorithm": "git_blob_sha1",
+          "digest": "c962f0ea74c2dc3172f28f532b632288bf7d56c3"
+        },
+        {
+          "path": "config.json",
+          "bytes": 4587,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS/resolve/e370ab6e7d2c0fbf282aa4904b0f82d3745e4552/config.json",
+          "algorithm": "git_blob_sha1",
+          "digest": "08533faa808fe690b8180f36963984d7bd4d5940"
+        },
+        {
+          "path": "generation_config.json",
+          "bytes": 245,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS/resolve/e370ab6e7d2c0fbf282aa4904b0f82d3745e4552/generation_config.json",
+          "algorithm": "git_blob_sha1",
+          "digest": "1872b16d4535564abf2db5d6debe6cddd82b7f2e"
+        },
+        {
+          "path": "merges.txt",
+          "bytes": 1671853,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS/resolve/e370ab6e7d2c0fbf282aa4904b0f82d3745e4552/merges.txt",
+          "algorithm": "git_blob_sha1",
+          "digest": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7"
+        },
+        {
+          "path": "model.safetensors",
+          "bytes": 1811626544,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS/resolve/e370ab6e7d2c0fbf282aa4904b0f82d3745e4552/model.safetensors",
+          "algorithm": "sha256",
+          "digest": "327b99efca4ff7d91a1bc10b440c07559f432e5bd58554aaccf79b0a7fb35968"
+        },
+        {
+          "path": "preprocessor_config.json",
+          "bytes": 127,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS/resolve/e370ab6e7d2c0fbf282aa4904b0f82d3745e4552/preprocessor_config.json",
+          "algorithm": "git_blob_sha1",
+          "digest": "0525dd953bb9241912f7147666f0d535165d5d4f"
+        },
+        {
+          "path": "speaker_embedding.safetensors",
+          "bytes": 6424,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS/resolve/e370ab6e7d2c0fbf282aa4904b0f82d3745e4552/speaker_embedding.safetensors",
+          "algorithm": "sha256",
+          "digest": "1f2ffd5373ffc9a90c3c68eff31f10eebf05a2aec74ea7487a116eee2ee9a5b4"
+        },
+        {
+          "path": "special_tokens_map.json",
+          "bytes": 1008,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS/resolve/e370ab6e7d2c0fbf282aa4904b0f82d3745e4552/special_tokens_map.json",
+          "algorithm": "git_blob_sha1",
+          "digest": "fca9909b535ff91b68474e5ee7258e1574e60d1e"
+        },
+        {
+          "path": "speech_tokenizer/config.json",
+          "bytes": 2336,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS/resolve/e370ab6e7d2c0fbf282aa4904b0f82d3745e4552/speech_tokenizer/config.json",
+          "algorithm": "git_blob_sha1",
+          "digest": "06cc8dc4c5ec8a1929086b71b98c313020d9268b"
+        },
+        {
+          "path": "speech_tokenizer/configuration.json",
+          "bytes": 76,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS/resolve/e370ab6e7d2c0fbf282aa4904b0f82d3745e4552/speech_tokenizer/configuration.json",
+          "algorithm": "git_blob_sha1",
+          "digest": "ab58e2eaf53cd14a1a2a7527d9261ceea93a24cd"
+        },
+        {
+          "path": "speech_tokenizer/model.safetensors",
+          "bytes": 682293092,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS/resolve/e370ab6e7d2c0fbf282aa4904b0f82d3745e4552/speech_tokenizer/model.safetensors",
+          "algorithm": "sha256",
+          "digest": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+        },
+        {
+          "path": "speech_tokenizer/preprocessor_config.json",
+          "bytes": 234,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS/resolve/e370ab6e7d2c0fbf282aa4904b0f82d3745e4552/speech_tokenizer/preprocessor_config.json",
+          "algorithm": "git_blob_sha1",
+          "digest": "ba40914f4f49ab98a8ca545d4892ef7291a39592"
+        },
+        {
+          "path": "tokenizer.json",
+          "bytes": 11424108,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS/resolve/e370ab6e7d2c0fbf282aa4904b0f82d3745e4552/tokenizer.json",
+          "algorithm": "sha256",
+          "digest": "21cbba93fc2b3723c68db44ba5a8ff1a22a3f7bed34a5adbd5a165e17fff551c"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "bytes": 7416,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS/resolve/e370ab6e7d2c0fbf282aa4904b0f82d3745e4552/tokenizer_config.json",
+          "algorithm": "git_blob_sha1",
+          "digest": "5b02e3b5dac8098b653f9d1148f67a5e38b1213c"
+        },
+        {
+          "path": "vocab.json",
+          "bytes": 2776833,
+          "url": "https://huggingface.co/Loke-60000/christina-TTS/resolve/e370ab6e7d2c0fbf282aa4904b0f82d3745e4552/vocab.json",
+          "algorithm": "git_blob_sha1",
+          "digest": "4783fe10ac3adce15ac8f358ef5462739852c569"
+        }
+      ]
+    }
+  ]
+}

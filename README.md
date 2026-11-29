@@ -34,7 +34,11 @@ python -m amadeus serve
 
 打开 `http://127.0.0.1:8765`，在「设置 → 模型 → LLM 模型连接」填写服务商地址、模型名和 API Key，保存后即可聊天。Windows 也可双击 `amadeus_app.pyw` 启动。
 
-需要录音识别和角色语音时，先安装支持 CUDA 的 PyTorch，再运行 `python scripts/setup_speech.py`。重启服务后在「设置 → 角色」配置语音。
+只需要麦克风转写时，运行 `python scripts/setup_speech.py --asr-only`。需要角色语音和手机通话时，按模型下载说明配置 CUDA PyTorch，再运行 `python scripts/setup_speech.py`。重启后在「设置 → 角色」检查语音状态。[模型下载和安装](docs/MODEL_DOWNLOADS.md)
+
+预计算的《命运石之门》语料向量可以单独下载。导入时提供自己的对应原始文本或标注文件，安装脚本会在本地组装可检索的索引。也可以用其他版本的自有文本重新索引。[向量下载与导入](docs/MODEL_DOWNLOADS.md#语料向量库)
+
+使用 Codex 等编程工具部署时，可把部署说明交给它执行。[AI 编程工具部署说明](docs/DEPLOYMENT_AI.md)
 
 ## 连接 Android
 

@@ -28,6 +28,9 @@ data/llm_batch/
 data/corpus_llm_*/
 data/vector_db_llm_*/
 data/vector_db_llm_*.manifest.json
+data/steins-gate-index*/
+data/steins-gate-index*.manifest.json
+/steins-gate-vectors-v1.jsonl.gz
 api/clients.json
 api/*.token
 api/*.tmp
