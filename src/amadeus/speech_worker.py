@@ -207,6 +207,7 @@ def main() -> None:
     parser.add_argument("--model-folder", default="christina-jp")
     parser.add_argument("--speaker", default="christina-jp")
     parser.add_argument("--language", default="Japanese")
+    parser.add_argument("--asr-only", action="store_true")
     args = parser.parse_args()
     worker = Worker(args.root.resolve(), args.device, args.model_folder,
                     args.speaker, args.language)
@@ -249,7 +250,9 @@ def main() -> None:
         # a blocking CRT stdin read can deadlock its native module loader. Load
         # native libraries before starting the reader (weights stay lazy).
         with redirect_stdout(suppressed), redirect_stderr(suppressed):
-            for module in ("numpy", "torch", "soundfile", "qwen_tts", "faster_whisper"):
+            native_modules = ("numpy", "av", "faster_whisper") if args.asr_only else (
+                "numpy", "torch", "soundfile", "qwen_tts", "faster_whisper")
+            for module in native_modules:
                 importlib.import_module(module)
         threading.Thread(target=receive, name="speech-ipc-reader", daemon=True).start()
         while True:

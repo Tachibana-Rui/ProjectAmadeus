@@ -171,12 +171,16 @@ class SpeechService:
         environment.update({"HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1",
                             "HF_HUB_DISABLE_TELEMETRY": "1", "PYTHONIOENCODING": "utf-8",
                             "TOKENIZERS_PARALLELISM": "false"})
+        command = [str(self.python), "-u", str(Path(__file__).with_name("speech_worker.py")),
+                   "--root", str(self.root), "--device", self.device,
+                   "--model-folder", self.voice_model.folder,
+                   "--speaker", self.voice_language.speaker,
+                   "--language", self.voice_language.engine_language]
+        if ((self.root / ".venv-speech/amadeus_asr_ready.json").is_file()
+                and not (self.root / ".venv-speech/amadeus_speech_ready.json").is_file()):
+            command.append("--asr-only")
         self._process = subprocess.Popen(
-            [str(self.python), "-u", str(Path(__file__).with_name("speech_worker.py")),
-             "--root", str(self.root), "--device", self.device,
-             "--model-folder", self.voice_model.folder,
-             "--speaker", self.voice_language.speaker,
-             "--language", self.voice_language.engine_language],
+            command,
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
             cwd=self.root, env=environment,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
